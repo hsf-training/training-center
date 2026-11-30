@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+title: HSF Training Center
+message: >-
+  Please cite the Training Center using the metadata from this file when you
+  refer to it in publications.
+type: software
+authors:
+  - given-names: Andres
+    family-names: Rios Tascon
+    orcid: https://orcid.org/0000-0003-3282-2634
+  - given-names: Kilian
+    family-names: Lieret
+    orcid: https://orcid.org/0000-0003-2792-7511
+  - given-names: Aniket
+    family-names: Rana
+  - given-names: Richa
+    family-names: Sharma
+    orcid: https://orcid.org/0000-0002-4656-4683
+abstract: >-
+  The HSF Training Center is a catalog of training material for the High Energy
+  Physics (HEP) community, maintained by the HEP Software Foundation (HSF)
+  Training group together with IRIS-HEP. It brings together training modules
+  from HSF, the Software Carpentries, and other organizations, offering a
+  curated curriculum that gets newcomers to HEP up to speed with the software
+  skills they need, as well as a searchable catalog of all tutorials.
+keywords:
+  - Particle Physics
+  - High Energy Physics
+  - Training
+  - Curriculum
+  - Software Training
+repository-code: https://github.com/hsf-training/training-center
+url: https://hsf-training.org/training-center/
+license: MIT
