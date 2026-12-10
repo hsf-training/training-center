@@ -1,100 +1,120 @@
 import React from "react";
-
-// components
 import Select from "react-select";
+import { Search, X } from "lucide-react";
 import { stripTags } from "./TutCard";
 
-// styles
 import "../styles/filters.css";
 
-// Define the options displayed in the filter UI elements
-// ------------------------------------------------------
-
-// status filter options
 const statusFilter = [
-  { label: "Stable", value: "stable", isDefault: true },
-  { label: "Beta", value: "beta", isDefault: true },
+  { label: "Stable", value: "stable" },
+  { label: "Beta", value: "beta" },
   { label: "Alpha", value: "alpha" },
 ];
 
-// level filter options
 const levelFilter = [
-  { label: "Beginner", value: "beginner", isDefault: true },
-  { label: "Advanced", value: "advanced", isDefault: true },
+  { label: "Beginner", value: "beginner" },
+  { label: "Advanced", value: "advanced" },
 ];
 
-// default search query, matching the isDefault values in filter options
 export const defaultQuery = {
   text: "",
-  status: statusFilter.filter((option) => option.isDefault).map((e) => e.value),
+  topic: "",
+  status: [],
   language: [],
   video: false,
-  level: levelFilter.filter((option) => option.isDefault).map((e) => e.value),
+  level: [],
 };
 
-// Given a query, return the filtered tutorials
-// --------------------------------------------
-export const filterTutorials = (tutorials, query) => {
+export const hasActiveFilters = (query) =>
+  query.text !== "" ||
+  query.topic !== "" ||
+  query.status.length > 0 ||
+  query.language.length > 0 ||
+  query.video !== false ||
+  query.level.length > 0;
+
+export const filterTutorials = (tutorials, query, curriculaGroups = []) => {
   let filteredTuts = tutorials;
+
+  if (query.topic !== "") {
+    const group = curriculaGroups.find((g) => g.name === query.topic);
+    if (group) {
+      const moduleSet = new Set(group.modules);
+      filteredTuts = filteredTuts.filter((tut) => moduleSet.has(tut.id));
+    }
+  }
 
   if (query.text !== "") {
     const text = query.text.toLowerCase();
-    filteredTuts = filteredTuts.filter((tut) => {
-      return (
+    filteredTuts = filteredTuts.filter(
+      (tut) =>
         stripTags(tut.name).toLowerCase().includes(text) ||
-        stripTags(tut.description).toLowerCase().includes(text)
-      );
-    });
+        stripTags(tut.description).toLowerCase().includes(text),
+    );
   }
 
   if (query.status.length !== 0) {
-    filteredTuts = filteredTuts.filter((tut) => {
-      return query.status.includes(tut.status);
-    });
+    filteredTuts = filteredTuts.filter((tut) =>
+      query.status.includes(tut.status),
+    );
   }
 
   if (query.language.length !== 0) {
-    let just = [];
-    filteredTuts.forEach((tut) => {
-      query.language.forEach((qLang) => {
-        if (tut.language && tut.language.includes(qLang)) {
-          return just.push(tut);
-        } else if (qLang === "other" && !tut.language) {
-          return just.push(tut);
-        }
-      });
-    });
-    filteredTuts = just;
+    filteredTuts = filteredTuts.filter((tut) =>
+      query.language.some((qLang) => {
+        if (tut.language && tut.language.includes(qLang)) return true;
+        if (qLang === "other" && !tut.language) return true;
+        return false;
+      }),
+    );
   }
 
   if (query.video !== false) {
-    filteredTuts = filteredTuts.filter((tut) => {
-      return tut.videos !== "";
-    });
+    filteredTuts = filteredTuts.filter((tut) => tut.videos !== "");
   }
 
   if (query.level.length !== 0) {
-    let just = [];
-    filteredTuts.forEach((tut) => {
-      query.level.forEach((qlevel) => {
-        if (tut.level === undefined || tut.level.includes(qlevel)) {
-          return just.push(tut);
-        }
-      });
-    });
-    filteredTuts = just;
+    filteredTuts = filteredTuts.filter((tut) =>
+      query.level.some(
+        (qlevel) => tut.level === undefined || tut.level.includes(qlevel),
+      ),
+    );
   }
 
-  // This should be last: Filter any duplicates that
-  // can be introduced by the filters above
-  filteredTuts = [...new Set(filteredTuts)];
-
-  return filteredTuts;
+  return [...new Set(filteredTuts)];
 };
 
-// markup
-const Filters = ({ tutorials, query, setQuery }) => {
-  // language filter options
+const selectStyles = {
+  control: (base, state) => ({
+    ...base,
+    minHeight: "32px",
+    fontSize: "0.8125rem",
+    borderRadius: "6px",
+    backgroundColor: "var(--bg-surface)",
+    borderColor: state.isFocused ? "var(--accent-primary)" : "var(--border-subtle)",
+    boxShadow: "none",
+    "&:hover": { borderColor: "var(--border-strong)" },
+  }),
+  valueContainer: (base) => ({
+    ...base,
+    padding: "0 8px",
+  }),
+  dropdownIndicator: (base) => ({
+    ...base,
+    padding: "4px 6px",
+  }),
+  clearIndicator: (base) => ({
+    ...base,
+    padding: "4px",
+  }),
+  menu: (base) => ({
+    ...base,
+    fontSize: "0.8125rem",
+    zIndex: 20,
+  }),
+};
+
+const Filters = ({ tutorials, curriculaGroups = [], query, setQuery }) => {
   const allLanguages = tutorials.reduce(
     (acc, tut) => acc.concat(tut.language || []),
     [],
@@ -104,91 +124,111 @@ const Filters = ({ tutorials, query, setQuery }) => {
     value: lang,
   }));
 
-  // Return HTML control elements
-  // ----------------------------
+  const topicFilter = curriculaGroups.map((g) => ({
+    label: g.name,
+    value: g.name,
+  }));
+
+  const active = hasActiveFilters(query);
 
   return (
     <div className="filters">
-      <div className="container">
-        {/* global-input */}
-        <div className="text-input" title="Search Anything">
+      <div className="filters-search-row">
+        <div className="text-input" title="Search tutorials">
+          <Search className="search-icon" size={16} strokeWidth={1.75} aria-hidden="true" />
           <input
             type="text"
             aria-label="Search tutorials"
-            placeholder="Search Anything..."
-            onChange={(e) => {
-              setQuery({ ...query, text: e.target.value });
-            }}
+            placeholder="Search tutorials by title or description..."
+            value={query.text}
+            onChange={(e) => setQuery({ ...query, text: e.target.value })}
           />
         </div>
+        {active && (
+          <button
+            type="button"
+            className="clear-filters-btn"
+            onClick={() => setQuery(defaultQuery)}
+          >
+            <X size={14} strokeWidth={1.75} aria-hidden="true" />
+            Clear all
+          </button>
+        )}
       </div>
-      <div className="container">
-        <div className="container">
-          {/* level-input */}
-          <div className="level-input" title="Level">
+
+      <div className="filters-controls">
+        <div className="filters-primary">
+          <div className="select-input" title="Topic">
+            <Select
+              instanceId="topic"
+              styles={selectStyles}
+              options={topicFilter}
+              isClearable
+              placeholder="Topic"
+              value={topicFilter.find((o) => o.value === query.topic) || null}
+              onChange={(opt) => setQuery({ ...query, topic: opt ? opt.value : "" })}
+            />
+          </div>
+
+          <div className="select-input" title="Level">
             <Select
               instanceId="level"
-              className="select"
+              styles={selectStyles}
               closeMenuOnSelect={false}
               isMulti
               options={levelFilter}
-              isClearable={true}
-              placeholder="Level..."
-              defaultValue={levelFilter.filter((option) => option.isDefault)}
-              onChange={(e) => {
-                setQuery({ ...query, level: e.map((e) => e.value) });
-              }}
+              isClearable
+              placeholder="Level"
+              value={levelFilter.filter((o) => query.level.includes(o.value))}
+              onChange={(opts) =>
+                setQuery({ ...query, level: (opts || []).map((o) => o.value) })
+              }
             />
           </div>
 
-          {/* status-input */}
-          <div className="status-input" title="Status">
-            <Select
-              instanceId="status"
-              className="select"
-              closeMenuOnSelect={false}
-              isMulti
-              options={statusFilter}
-              isClearable={true}
-              placeholder="Status..."
-              defaultValue={statusFilter.filter((option) => option.isDefault)}
-              onChange={(e) => {
-                setQuery({ ...query, status: e.map((e) => e.value) });
-              }}
-            />
-          </div>
-
-          {/* language-input */}
-          <div className="language-input" title="Language">
+          <div className="select-input" title="Programming language">
             <Select
               instanceId="language"
-              className="select"
+              styles={selectStyles}
               closeMenuOnSelect={false}
               isMulti
               options={languageFilter}
-              isClearable={true}
-              placeholder="Language..."
-              onChange={(e) => {
-                setQuery({ ...query, language: e.map((e) => e.value) });
-              }}
+              isClearable
+              placeholder="Language"
+              value={languageFilter.filter((o) => query.language.includes(o.value))}
+              onChange={(opts) =>
+                setQuery({ ...query, language: (opts || []).map((o) => o.value) })
+              }
             />
           </div>
         </div>
 
-        {/* videos-input */}
-        <div className="videos-input" title="Videos">
-          <label htmlFor="videos">Videos</label>
-          <input
-            type="checkbox"
-            id="videos"
-            onChange={(e) => {
-              if (e.target.checked) {
-                setQuery({ ...query, video: true });
-              } else {
-                setQuery({ ...query, video: false });
+        <div className="filters-secondary">
+          <div className="select-input select-compact" title="Status">
+            <Select
+              instanceId="status"
+              styles={selectStyles}
+              closeMenuOnSelect={false}
+              isMulti
+              options={statusFilter}
+              isClearable
+              placeholder="Status"
+              value={statusFilter.filter((o) => query.status.includes(o.value))}
+              onChange={(opts) =>
+                setQuery({ ...query, status: (opts || []).map((o) => o.value) })
               }
-            }}
-          />
+            />
+          </div>
+
+          <label className="checkbox-input" htmlFor="videos">
+            <input
+              type="checkbox"
+              id="videos"
+              checked={query.video}
+              onChange={(e) => setQuery({ ...query, video: e.target.checked })}
+            />
+            <span>Has videos</span>
+          </label>
         </div>
       </div>
     </div>
