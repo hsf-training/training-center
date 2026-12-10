@@ -22,7 +22,10 @@
   font-weight: 500;
   color: var(--text-muted);
   background: transparent;
-  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    border-color 0.15s ease;
 }
 
 .react-tabs__tab:hover {
@@ -94,7 +97,9 @@
   border-radius: var(--radius-sm);
   cursor: pointer;
   font-family: var(--font-sans);
-  transition: border-color 0.15s ease, background-color 0.15s ease;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease;
 }
 
 .topicCard:hover {
@@ -125,7 +130,9 @@
   background-color: var(--bg-page);
   border: 1px solid var(--border-subtle);
   color: var(--accent-primary);
-  transition: color 0.15s ease, border-color 0.15s ease;
+  transition:
+    color 0.15s ease,
+    border-color 0.15s ease;
 }
 
 .topicCard-count {

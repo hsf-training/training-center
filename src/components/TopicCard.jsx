@@ -42,7 +42,8 @@ const TopicCard = ({ name, description, count, videoCount = 0, onSelect }) => {
       <h3 className="topicCard-title">{name}</h3>
       {description && <p className="topicCard-desc">{description}</p>}
       <span className="topicCard-action">
-        Browse topic <ArrowRight size={14} strokeWidth={1.75} aria-hidden="true" />
+        Browse topic{" "}
+        <ArrowRight size={14} strokeWidth={1.75} aria-hidden="true" />
       </span>
     </button>
   );

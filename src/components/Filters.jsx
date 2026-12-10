@@ -91,7 +91,9 @@ const selectStyles = {
     fontSize: "0.8125rem",
     borderRadius: "6px",
     backgroundColor: "var(--bg-surface)",
-    borderColor: state.isFocused ? "var(--accent-primary)" : "var(--border-subtle)",
+    borderColor: state.isFocused
+      ? "var(--accent-primary)"
+      : "var(--border-subtle)",
     boxShadow: "none",
     "&:hover": { borderColor: "var(--border-strong)" },
   }),
@@ -135,7 +137,12 @@ const Filters = ({ tutorials, curriculaGroups = [], query, setQuery }) => {
     <div className="filters">
       <div className="filters-search-row">
         <div className="text-input" title="Search tutorials">
-          <Search className="search-icon" size={16} strokeWidth={1.75} aria-hidden="true" />
+          <Search
+            className="search-icon"
+            size={16}
+            strokeWidth={1.75}
+            aria-hidden="true"
+          />
           <input
             type="text"
             aria-label="Search tutorials"
@@ -166,7 +173,9 @@ const Filters = ({ tutorials, curriculaGroups = [], query, setQuery }) => {
               isClearable
               placeholder="Topic"
               value={topicFilter.find((o) => o.value === query.topic) || null}
-              onChange={(opt) => setQuery({ ...query, topic: opt ? opt.value : "" })}
+              onChange={(opt) =>
+                setQuery({ ...query, topic: opt ? opt.value : "" })
+              }
             />
           </div>
 
@@ -195,9 +204,14 @@ const Filters = ({ tutorials, curriculaGroups = [], query, setQuery }) => {
               options={languageFilter}
               isClearable
               placeholder="Language"
-              value={languageFilter.filter((o) => query.language.includes(o.value))}
+              value={languageFilter.filter((o) =>
+                query.language.includes(o.value),
+              )}
               onChange={(opts) =>
-                setQuery({ ...query, language: (opts || []).map((o) => o.value) })
+                setQuery({
+                  ...query,
+                  language: (opts || []).map((o) => o.value),
+                })
               }
             />
           </div>

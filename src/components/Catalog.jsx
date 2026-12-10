@@ -65,7 +65,9 @@ const Catalog = ({ tutorials, curriculaGroups }) => {
             <section className="curriculumGroup-container" key={group.name}>
               <h3>{group.name}</h3>
               {group.description && (
-                <p className="curriculumGroup-description">{group.description}</p>
+                <p className="curriculumGroup-description">
+                  {group.description}
+                </p>
               )}
               <div className="tuts-container">
                 {group.modules.map((id) => {
