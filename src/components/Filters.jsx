@@ -19,7 +19,7 @@ const levelFilter = [
 export const defaultQuery = {
   text: "",
   topic: "",
-  status: [],
+  status: ["stable", "beta"],
   language: [],
   video: false,
   level: [],

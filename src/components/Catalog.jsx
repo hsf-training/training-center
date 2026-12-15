@@ -1,7 +1,6 @@
 import * as React from "react";
 import { useState } from "react";
 import { Tab, Tabs, TabList, TabPanel } from "react-tabs";
-import "react-tabs/style/react-tabs.css";
 
 import TutCard from "./TutCard";
 import TopicCard from "./TopicCard";
@@ -19,15 +18,8 @@ const Catalog = ({ tutorials, curriculaGroups }) => {
     setTabIndex(2);
   };
 
-  const handleTabSelect = (index) => {
-    if (tabIndex === 2 && index !== 2) {
-      setQuery(defaultQuery);
-    }
-    setTabIndex(index);
-  };
-
   return (
-    <Tabs selectedIndex={tabIndex} onSelect={handleTabSelect}>
+    <Tabs selectedIndex={tabIndex} onSelect={(index) => setTabIndex(index)}>
       <TabList>
         <Tab>Explore by Topic</Tab>
         <Tab>Guided Curriculum</Tab>

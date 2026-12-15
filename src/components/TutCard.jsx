@@ -22,12 +22,12 @@ const repositoryLabel = (url) => {
 };
 
 const statusDescriptionMapping = {
-  stable: "Stable",
+  stable: "",
   beta: "Beta testing",
   alpha: "Early development",
 };
 const statusClassMapping = {
-  stable: "status stable",
+  stable: "",
   beta: "status beta",
   alpha: "status alpha",
 };
@@ -35,12 +35,18 @@ const statusClassMapping = {
 // markup
 const TutCard = ({ tut }) => {
   const name = stripTags(tut.name);
+  const statusLabel = statusDescriptionMapping[tut.status];
 
   return (
     <div className="tutCard">
-      {/* hero-image */}
-      <div className="tutCardImg">
-        <img className="hero-image" src={tut.imageSrc} alt={name} />
+      <div className="tutCard-header">
+        {/* hero-image */}
+        <div className="tutCardImg">
+          <img className="hero-image" src={tut.imageSrc} alt={name} />
+        </div>
+        {statusLabel ? (
+          <span className={statusClassMapping[tut.status]}>{statusLabel}</span>
+        ) : null}
       </div>
 
       {/* texts */}

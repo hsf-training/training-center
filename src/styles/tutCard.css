@@ -19,12 +19,25 @@
   transform: translateY(-2px);
 }
 
+.tutCard:has(.tutCardLink:focus-visible) {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+.tutCard-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
 .tutCardImg {
   display: flex;
   align-items: center;
   justify-content: flex-start;
   height: 48px;
-  margin-bottom: 1rem;
+  min-width: 0;
 }
 
 .tutCardImg .hero-image {
@@ -36,7 +49,7 @@
 }
 
 [data-theme="dark"] .tutCardImg .hero-image {
-  background-color: var(--text-primary);
+  background-color: #faf8f5;
   padding: 6px;
   border-radius: var(--radius-sm);
 }
@@ -108,20 +121,13 @@
 
 /* Status Badge */
 .status {
-  position: absolute;
-  top: 1.25rem;
-  right: 1.25rem;
+  flex-shrink: 0;
   font-size: 0.6875rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.04em;
   padding: 0.2rem 0.55rem;
   border-radius: 999px;
-}
-
-.status.stable {
-  background-color: var(--bg-subtle);
-  color: var(--text-muted);
 }
 
 .status.beta {

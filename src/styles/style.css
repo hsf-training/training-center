@@ -112,6 +112,11 @@
   border-color: var(--border-strong);
 }
 
+.topicCard:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
 .topicCard-header {
   display: flex;
   align-items: center;
@@ -195,7 +200,7 @@
   }
 
   .react-tabs__tab-list {
-    gap: 1.25rem;
-    margin-bottom: 2rem;
+    gap: 4px;
+    margin-bottom: 1.5rem;
   }
 }
