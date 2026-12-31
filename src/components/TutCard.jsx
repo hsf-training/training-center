@@ -59,6 +59,10 @@ const statusClassMapping = {
   beta: "status beta",
   alpha: "status alpha",
 };
+const levelLabels = {
+  beginner: "Beginner",
+  advanced: "Advanced",
+};
 
 // markup
 const TutCard = ({ tut }) => {
@@ -83,6 +87,12 @@ const TutCard = ({ tut }) => {
         >
           <h3 dangerouslySetInnerHTML={{ __html: tut.name }} />
         </a>
+
+        {tut.level?.length ? (
+          <small>
+            Level: {tut.level.map((level) => levelLabels[level]).join(", ")}
+          </small>
+        ) : null}
 
         {/* description */}
         <p dangerouslySetInnerHTML={{ __html: tut.description }} />
