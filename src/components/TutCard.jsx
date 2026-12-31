@@ -117,10 +117,11 @@ const TutCard = ({ tut }) => {
             </a>
           ) : null}
         </div>
-      </div>
-
-      <div className={statusClassMapping[tut.status]} title={tut.status}>
-        {statusDescriptionMapping[tut.status]}
+        {statusDescriptionMapping[tut.status] ? (
+          <div className={statusClassMapping[tut.status]} title={tut.status}>
+            {statusDescriptionMapping[tut.status]}
+          </div>
+        ) : null}
       </div>
     </div>
   );
